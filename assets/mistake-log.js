@@ -549,6 +549,30 @@
     try { var u = new URL(url, window.location.href); return (u.origin === window.location.origin || u.origin === 'https://dangolu-github.github.io') && /^\/(alex-sat-learning|preview)\/target-practice\/question-images\/[a-f0-9]{16}\.webp$/.test(u.pathname) && !u.search && !u.hash; } catch (_) { return false; }
   }
 
+  function questionTable(table) {
+    var node = document.createElement('table');
+    node.className = 'question-table';
+    if (table.title) {
+      var caption = document.createElement('caption');
+      caption.textContent = table.title;
+      node.appendChild(caption);
+    }
+    table.rows.forEach(function (cells, rowIndex) {
+      var row = document.createElement('tr');
+      cells.forEach(function (text) {
+        var cell = document.createElement(rowIndex ? 'td' : 'th');
+        if (!rowIndex) cell.scope = 'col';
+        cell.textContent = text;
+        row.appendChild(cell);
+      });
+      node.appendChild(row);
+    });
+    var wrap = document.createElement('div');
+    wrap.className = 'question-table-wrap';
+    wrap.appendChild(node);
+    return wrap;
+  }
+
   function supplementSourceQuestion(supplement) {
     var article = document.createElement('article');
     article.className = 'source-question supplement-source-question';
@@ -578,6 +602,7 @@
     var stem = document.createElement('p');
     stem.className = 'logbook-question-prompt';
     stem.innerHTML = supplementMarkup(String(supplement.stem || ''));
+    if (supplement.table && Array.isArray(supplement.table.rows)) article.append(questionTable(supplement.table));
     article.append(passage, stem);
     var choices = (supplement.options || []).slice(0, 4).map(function (text, index) { return String.fromCharCode(65 + index) + '. ' + text; });
     return { content: article, choices: choices.length === 4 ? choices : ['A.', 'B.', 'C.', 'D.'] };

@@ -142,6 +142,12 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .redo-choice-image { display: block; width: 100%; margin-top: 5px; border-radius: 5px; }
 .source-question table { width: 100%; border-collapse: collapse; }
 .source-question th, .source-question td { padding: 7px; border: 1px solid var(--line); text-align: left; font-size: 12px; }
+/* A question's data table wraps inside its card; only the table's own box may scroll sideways. */
+.mistake-list, .practice-questions { grid-template-columns: minmax(0, 1fr); }
+.source-question .question-table-wrap { max-width: 100%; margin: 0 0 14px; overflow-x: auto; }
+.source-question .question-table { display: table; width: 100%; max-width: none; }
+.source-question .question-table caption { padding: 0 0 8px; text-align: left; font-weight: 700; }
+.source-question .question-table th, .source-question .question-table td { padding: 6px 12px 6px 0; border: 0; font-size: 14px; vertical-align: top; }
 .source-question .work, .source-question .micro-check, .source-question textarea, .source-question input, .source-question button { display: none !important; }
 .redo-choices { display: grid; gap: 8px; margin-top: 15px; }
 .redo-choice { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; background: white; cursor: pointer; }
