@@ -2,3 +2,5 @@
 .word-detail{margin-top:9px;color:var(--muted);font-size:14px}.word-detail summary{cursor:pointer;color:var(--accent)}.word-detail dl{margin:10px 0}.word-detail dt{font-weight:700;margin-top:5px}.word-detail dd{margin:0;overflow-wrap:break-word}
 
 h3{overflow-wrap:anywhere}.word-group>summary small{flex:none}.word-group{min-width:0}
+.word-entry>summary{cursor:pointer;font-size:20px;font-weight:700;padding:6px 0;overflow-wrap:break-word}.word-entry>summary small{font-weight:400;font-size:14px;color:var(--muted)}.word-row:has(.word-entry){padding:6px 0}.is-known .word-entry>summary{color:var(--muted)}.word-row .word-entry .example{font-style:normal}.word-entry .example strong{color:var(--ink)}
+@media print{.word-row:has(.word-entry){padding:6px 0}.word-entry>summary{font-size:13pt}}

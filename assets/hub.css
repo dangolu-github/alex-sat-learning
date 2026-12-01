@@ -329,3 +329,5 @@ a.round-start-card>span:last-child{color:var(--navy);font-size:12px;font-weight:
     overscroll-behavior-x: contain;
   }
 }
+/* 2026-12-01: space between stacked cards (two classes, two vocabulary pages). */
+.month-section>.round-start-card+.round-start-card,.month-section>.booster-card+.booster-card{margin-top:12px}
