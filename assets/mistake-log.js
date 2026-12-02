@@ -487,7 +487,8 @@
 
   function loadSourceQuestion(item) {
     var path = item.sourcePath;
-    if (item.supplement && item.supplement.stem) return Promise.resolve(supplementSourceQuestion(item.supplement));
+    // A picture question comes with an image address and no stem; both are shown from the served question.
+    if (item.supplement && (item.supplement.stem || questionImageUrl(item.supplement.imageUrl))) return Promise.resolve(supplementSourceQuestion(item.supplement));
     if (!state.sourceCache[path]) {
       state.sourceCache[path] = window.fetch(publicPathUrl(path), { credentials: 'same-origin' }).then(function (response) {
         if (!response.ok) throw new Error('This question could not be shown.');
